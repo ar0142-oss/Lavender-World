@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+
+@keyframes cosmicFloat {
+    0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+    33% { transform: translateY(-15px) translateX(5px) rotate(2deg); }
+    66% { transform: translateY(5px) translateX(-5px) rotate(-2deg); }
+    100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+}
+
+@keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+@keyframes pop-in { 0% { transform: scale(0.85); opacity: 0; } 70% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes name-glow { 0%, 100% { text-shadow: 0 0 15px white; color: white; } 50% { text-shadow: 0 0 30px #E6E6FA; color: #ffffff; } }
+@keyframes burst { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(60); opacity: 0; } }
+
+body { 
+    margin: 0; 
+    padding: 0; 
+    height: 100%; 
+    overflow-x: hidden; 
+    background: #1a0a2e; 
+    color: white; 
+}
+
+#app-wrapper { 
+    width: 100%; 
+    min-height: 100vh; 
+    position: relative; 
+    background: linear-gradient(135deg, #1a0a2e 0%, #4b367c 40%, #967bb6 75%, #E6E6FA 100%); 
+}
+
+#stars-container { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.star { position: absolute; border-radius: 50%; animation: twinkle ease-in-out infinite; }
+
+.content-wrapper { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; text-align: center; }
+
+#main-title { 
+    animation: float 6s ease-in-out infinite; 
+    font-family: 'Orbitron'; 
+    font-size: clamp(3rem, 8vw, 5.5rem); 
+    letter-spacing: 10px; 
+    margin-bottom: 1rem;
+    color: #ffffff;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+}
+
+.floating-emojis { 
+    display: flex; 
+    gap: 30px; 
+    justify-content: center; 
+    margin-top: 3.5rem; 
+}
+
+.emoji-item { 
+    font-size: 2.8rem; 
+    display: inline-block;
+    animation: cosmicFloat 5s ease-in-out infinite;
+}
+
+#explore-btn { 
+    position: relative; 
+    background: white; 
+    border: none; 
+    padding: 1.2rem 3rem; 
+    border-radius: 50px; 
+    font-family: 'Orbitron'; 
+    font-weight: 900; 
+    color: #1a0a2e; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    margin: 2.5rem 0; 
+    box-shadow: 0 0 20px rgba(230, 230, 250, 0.5); 
+}
+#explore-btn:hover { transform: scale(1.1); box-shadow: 0 0 35px white; }
+
+.rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; width: 100%; max-width: 1000px; margin-top: 40px; }
+
+.room-card { 
+    background: rgba(255, 255, 255, 0.1); 
+    border: 2px solid rgba(255, 255, 255, 0.4); 
+    backdrop-filter: blur(15px); 
+    border-radius: 25px; 
+    padding: 25px; 
+    color: white; 
+    transition: 0.4s; 
+    cursor: pointer; 
+    animation: pop-in 0.6s backwards; 
+}
+
+.room-top { grid-column: 1 / -1; width: 250px; margin: 0 auto 30px auto; border-color: #E6E6FA; box-shadow: 0 0 25px rgba(230, 230, 250, 0.4); }
+
+.nebula { position: absolute; z-index: 0; border-radius: 50%; filter: blur(80px); pointer-events: none; opacity: 0.6; }
+.room-card div:nth-child(2) {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(230, 230, 250, 0.8), 0 0 20px rgba(230, 230, 250, 0.5);
+    transition: 0.3s;
+}
+
+.room-card:hover div:nth-child(2) {
+    text-shadow: 0 0 20px #fff, 0 0 30px #E6E6FA;
+    letter-spacing: 2px;
+}

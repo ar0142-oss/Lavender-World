@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavender World - Rooms</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-wrapper">
+        <div id="stars-container"></div>
+        <div class="content-wrapper">
+            <div class="floor-badge"><span style="color: white; font-weight: 800;">✦ RESIDENT STAR CHAMBERS ✦</span></div>
+            <h1 id="main-title" style="font-size: 3.5rem; color: white; font-weight: 900;">THE ROOMS</h1>
+            <div class="rooms-grid" id="rooms-container"></div>
+            <a href="index.html" class="back-link" style="color: white; margin-top: 30px; text-decoration: none; font-family: 'Orbitron'; font-weight: bold;">← Back to Gate</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        const container = document.getElementById('rooms-container');
+        function openRoom(roomNum) { window.location.href = `resident.html?room=${roomNum}`; }
+
+        const lead = document.createElement('div');
+        lead.className = 'room-card room-top';
+        lead.innerHTML = `<div style="font-size: 2.5rem;">👑</div><div style="font-weight: 900;">ROOM 421</div><span>Resident Advisor</span>`;
+        lead.onclick = () => openRoom('421');
+        container.appendChild(lead);
+
+        for (let i = 1; i <= 20; i++) {
+            const roomNum = i + 400;
+            const room = document.createElement('div');
+            room.className = 'room-card';
+            room.style.animationDelay = `${i * 0.05}s`;
+            room.innerHTML = `<div style="font-size: 2rem;">🚪</div><div style="font-weight: 800;">ROOM ${roomNum}</div><span>Resident Star</span>`;
+            room.onclick = () => openRoom(roomNum);
+            container.appendChild(room);
+        }
+    </script>
+</body>
+</html>
